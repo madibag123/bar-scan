@@ -99,12 +99,18 @@ export const Scanner: React.FC<ScannerProps> = ({ onScan }) => {
     }
 
     try {
-      const html5QrCode = new Html5Qrcode(containerId);
-      const result = await html5QrCode.scanFile(file, true);
+      // Ensure we have an instance
+      if (!scannerRef.current) {
+        scannerRef.current = new Html5Qrcode(containerId);
+      }
+      
+      // scanFile(file, showImage) - setting showImage to false can be more reliable
+      // as it doesn't try to render the image in the container which might be hidden or busy
+      const result = await scannerRef.current.scanFile(file, false);
       onScan(result, 'Image File');
     } catch (err) {
       console.error('Error scanning file:', err);
-      setFileError('Could not find a valid code in this image.');
+      setFileError('Could not find a valid code in this image. Please try a clearer photo.');
     } finally {
       setIsProcessingFile(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
