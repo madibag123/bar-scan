@@ -1,0 +1,5 @@
+{
+  "name": "ScanMaster Pro",
+  "description": "A sleek and powerful barcode and QR code scanner for your browser.",
+  "requestFramePermissions": ["camera"]
+}
